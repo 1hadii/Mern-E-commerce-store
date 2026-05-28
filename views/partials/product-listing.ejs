@@ -173,9 +173,19 @@
             </span>
           </div>
 
-          <button class="btn-add-to-cart" <%= product.stock === 0 ? 'disabled' : '' %>>
-            <%= product.stock === 0 ? 'Out of Stock' : 'Add to Cart' %>
-          </button>
+          <% if (product.stock === 0) { %>
+            <button class="btn-add-to-cart" disabled>Out of Stock</button>
+          <% } else { %>
+            <form action="/cart/add" method="POST" class="add-to-cart-form">
+              <input type="hidden" name="productId" value="<%= product._id %>">
+              <button type="submit" class="btn-add-to-cart">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="width:16px;height:16px;margin-right:5px;vertical-align:middle;">
+                  <path d="M1 1.75A.75.75 0 0 1 1.75 1h1.628a1.75 1.75 0 0 1 1.734 1.51L5.18 3a65.25 65.25 0 0 1 13.36 1.412.75.75 0 0 1 .58.875 48.645 48.645 0 0 1-1.618 6.2.75.75 0 0 1-.712.53H6.332a2.657 2.657 0 0 0 .52 1.766 2.658 2.658 0 0 0 2.04.726c.936 0 1.637-.335 2.15-.837a.75.75 0 1 1 1.06 1.06A4.135 4.135 0 0 1 8.892 15c-1.245 0-2.354-.47-3.096-1.37A4.16 4.16 0 0 1 5 11.01a.75.75 0 0 1 .27-.576l.24-.2.009-.007L4.5 6.545l-.174-1.545H1.75A.75.75 0 0 1 1 4.25v-2.5Zm0 0"/>
+                </svg>
+                Add to Cart
+              </button>
+            </form>
+          <% } %>
         </div>
 
       </div>

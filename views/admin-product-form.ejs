@@ -53,7 +53,7 @@
             <label for="category">Category *</label>
             <select id="category" name="category" class="form-control" required>
               <option value="">Select Category</option>
-              <% const categories = ["Men", "Women", "Kids", "Accessories", "Sale"]; %>
+              <% const categories = ["Men", "Women", "Kids", "Sale"]; %>
               <% categories.forEach(cat => { %>
                 <option value="<%= cat %>" <%= typeof product !== 'undefined' && product.category === cat ? 'selected' : '' %>><%= cat %></option>
               <% }) %>
